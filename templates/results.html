@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeetMind AI | Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>MeetMind AI</h1>
+    <p>Your Intelligent Meeting Workspace</p>
+
+    <nav>
+    <a href="#overview">Overview</a>
+    <a href="/">Upload Meeting</a>
+    <a href="#meeting-analysis">Meeting Analysis</a>
+    <a href="#action-items">Action Items</a>
+    <a href="#meeting-qa">Meeting Q&A</a>
+    <a href="#insights" class="nav-link">Insights & Reports</a>
+</nav>
+
+    <main id="overview">
+        <section class="overview-cards">
+
+    <div class="overview-card">
+        <h3>Meeting File</h3>
+        <p>{{ filename }}</p>
+    </div>
+
+    <div class="overview-card">
+        <h3>Analysis Status</h3>
+        <p>Completed</p>
+    </div>
+
+    <div class="overview-card">
+        <h3>Meeting Q&A</h3>
+        <p>Ready to Ask</p>
+    </div>
+
+       </section>
+    <h2 id="meeting-analysis">Meeting Analysis</h2>
+
+    <p>Uploaded Meeting: {{ filename }}</p>
+
+    <div class="analysis-card" id="meeting-report">
+    <h3>AI Generated Meeting Report</h3>
+
+    <div class="analysis-content">
+        {{ analysis|safe }}
+    </div>
+</div>
+
+<section class="analysis-card" id="action-items">
+    <h3>Action Items</h3>
+    <p>Tasks and responsibilities identified from your meeting.</p>
+
+    <div class="analysis-content">
+        <p>Action items are currently available in the AI-generated meeting report above.</p>
+    </div>
+</section>
+<section class="analysis-card" id="meeting-qa">
+    <h3>Meeting Q&A</h3>
+    <p>Ask questions about your uploaded meeting.</p>
+
+    <form action="/ask" method="POST">
+        <input
+            type="text"
+            name="question"
+            placeholder="Ask something about your meeting..."
+            required
+        >
+
+        <button type="submit">Ask AI</button>
+        {% if answer %}
+        <div class="analysis-content">
+           <h3>AI Answer</h3>
+           <p>{{ answer }}</p>
+        </div>
+        {% endif %}
+    </form>
+</section>
+        <section class="analysis-card" id="insights">
+    <h3>Insights & Reports</h3>
+
+    <p>Insights from your uploaded meeting.</p>
+
+    <div class="analysis-content">
+        <p><strong>Meeting File:</strong> {{ filename }}</p>
+        <p><strong>Analysis Status:</strong> Completed</p>
+        <p><strong>AI Summary:</strong> Meeting summary and action items are available above.</p>
+    </div>
+</section>
+</main>
+
+</body>
+</html>

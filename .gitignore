@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# API keys and secrets
+.env
+
+# Uploaded files
+uploads/
+
+# PyCharm settings
+.idea/
+
+# Test cache
+.pytest_cache/

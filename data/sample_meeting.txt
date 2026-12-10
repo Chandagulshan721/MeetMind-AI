@@ -1,0 +1,11 @@
+[00:00] Rahul: Good morning, everyone. We need to build a customer support website.
+
+[00:12] Priya: We should finish the first version by Friday.
+
+[00:22] Rahul: I will develop the backend.
+
+[00:30] Priya: I will develop the frontend.
+
+[00:42] Arun: I will test the website.
+
+[00:55] Priya: We agreed to review the first version on Friday.

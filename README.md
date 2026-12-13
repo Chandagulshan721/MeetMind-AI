@@ -207,6 +207,127 @@ This keeps the application architecture straightforward and easier to understand
 - Used `secure_filename` for uploaded file names.
 - Used Markdown formatting to improve the readability of AI-generated reports.
 - Used Bleach to sanitize formatted HTML before displaying it.
+## Dockerization and AWS EC2 Deployment
+
+MeetMind AI was containerized using Docker and deployed on an AWS EC2 Ubuntu server.
+
+### Deployment Architecture
+
+The application runs inside a Docker container on an AWS EC2 instance.
+
+**Deployment flow:**
+
+Developer Machine → Docker Image → AWS EC2 Instance → Docker Container → Public Web Browser
+
+### 1. AWS EC2 Configuration
+
+The following configuration was used:
+
+| Configuration | Details |
+|---|---|
+| Cloud Provider | Amazon Web Services (AWS) |
+| Service | Amazon EC2 |
+| Operating System | Ubuntu Server 24.04 LTS |
+| Instance Type | t3.micro |
+| Storage | 8 GB gp3 |
+| Container Platform | Docker |
+| Application Port | 5000 (container) |
+| Public HTTP Port | 80 |
+
+### 2. Install Docker on EC2
+
+Connect to the EC2 instance through SSH and install Docker:
+
+```bash
+sudo apt update
+sudo apt install -y docker.io
+sudo systemctl enable --now docker
+docker --version
+```
+
+### 3. Build the Docker Image
+
+On the local development machine, build the application image:
+
+```bash
+docker build -t meetmind-ai:latest .
+```
+
+### 4. Transfer the Docker Image to AWS
+
+Save the Docker image as a TAR archive:
+
+```bash
+docker save meetmind-ai:latest -o meetmind-ai.tar
+```
+
+Transfer the image to the EC2 instance using SCP:
+
+```bash
+scp -i "meetmind-ai-key.pem" meetmind-ai.tar ubuntu@YOUR_EC2_PUBLIC_IP:/home/ubuntu/
+```
+
+Load the image on the EC2 instance:
+
+```bash
+sudo docker load -i /home/ubuntu/meetmind-ai.tar
+```
+
+### 5. Configure Environment Variables
+
+Create an environment file on the EC2 instance:
+
+```bash
+nano /home/ubuntu/.env
+```
+
+Add the Groq API key:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Keep this file private. Never upload API keys or `.env` files to GitHub.
+
+### 6. Run the Docker Container
+
+Start the application:
+
+```bash
+sudo docker run -d \
+  --name meetmind-container \
+  --restart unless-stopped \
+  -p 80:5000 \
+  --env-file /home/ubuntu/.env \
+  meetmind-ai:latest
+```
+
+Verify the running container:
+
+```bash
+sudo docker ps
+```
+
+### 7. Configure AWS Security Group
+
+The EC2 security group was configured with:
+
+| Type | Port | Source |
+|---|---:|---|
+| SSH | 22 | My IP |
+| HTTP | 80 | 0.0.0.0/0 |
+
+SSH access was restricted to the developer's IP address, while HTTP access was allowed for public website access.
+
+### 8. Access the Deployed Application
+
+The application can be accessed through the EC2 public IPv4 address:
+
+**Live Demo:** http://13.201.22.252/
+
+### Deployment Outcome
+
+MeetMind AI was successfully containerized with Docker and deployed on AWS EC2. The deployed application was tested through a web browser, including meeting upload and AI-powered analysis.
 
 ## Current Limitations
 

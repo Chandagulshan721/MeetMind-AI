@@ -328,6 +328,11 @@ The application can be accessed through the EC2 public IPv4 address:
 ### Deployment Outcome
 
 MeetMind AI was successfully containerized with Docker and deployed on AWS EC2. The deployed application was tested through a web browser, including meeting upload and AI-powered analysis.
+### Deployment Screenshots
+
+#### 1. AWS EC2 Instance
+
+#### 2. Docker Container Running on AWS
 
 ## Current Limitations
 
@@ -336,7 +341,7 @@ MeetMind AI was successfully containerized with Docker and deployed on AWS EC2. 
 - RAG answers do not currently include source citations or transcript timestamps.
 - Chunking currently uses a simple word-based strategy without overlap.
 - Automated test coverage is not yet implemented.
-- Production deployment and authentication are not yet implemented.
+- HTTPS, user authentication, and additional production security hardening are not yet implemented.
 - Audio transcription accuracy depends on recording quality and supported languages.
 
 ## Future Improvements
@@ -346,8 +351,10 @@ MeetMind AI was successfully containerized with Docker and deployed on AWS EC2. 
 - Improve chunking with overlap and transcript metadata.
 - Include source references and timestamps in RAG answers.
 - Add automated unit and integration tests.
-- Containerize the application using Docker.
-- Deploy the application on a cloud platform such as AWS.
+- Implement HTTPS and secure domain configuration.
+- Add user authentication and session management.
+- Add persistent database storage.
+- Improve application monitoring and logging..
 - Add structured logging, monitoring, and error handling.
 
 ## AI Tools Used During Development

@@ -331,9 +331,9 @@ MeetMind AI was successfully containerized with Docker and deployed on AWS EC2. 
 ### Deployment Screenshots
 
 #### 1. AWS EC2 Instance
-
+aws-ec2-instance.png
 #### 2. Docker Container Running on AWS
-
+docker-container.jpeg
 ## Current Limitations
 
 - Meeting data is maintained in application memory rather than a persistent database.
